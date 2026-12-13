@@ -1,0 +1,9 @@
+{
+  "models": [
+    { "id": "ace", "name": "ACE-Music-V1-Flash", "repo": "ACE-Music/ACE-Music-V1-Flash" },
+    { "id": "minimax", "name": "MiniMax-Music3", "repo": "MiniMaxAI/MiniMax-Music3" },
+    { "id": "yue", "name": "YuE2-3B", "repo": "m-a-p/YuE2-3B" }
+  ],
+  "runs": [],
+  "recordings": {}
+}

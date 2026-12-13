@@ -285,3 +285,9 @@ tr:hover .badge{transform:scale(1.06) rotate(-2deg)}
 [hidden]{display:none!important}
 .hero,.board{overflow-x:clip}
 html{overflow-x:clip}
+
+/* Отдельный музыкальный тест */
+.music-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font:600 15px/1.45 var(--font);color:var(--lime);text-decoration:none}
+.music-link svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.music-link:hover{text-decoration:underline;text-underline-offset:5px}
+@media (min-width:721px) and (max-width:1120px){.top .nav a[href="suno/"]{display:none}}
