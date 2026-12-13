@@ -1,9 +1,306 @@
 {
   "models": [
-    { "id": "ace", "name": "ACE-Music-V1-Flash", "repo": "ACE-Music/ACE-Music-V1-Flash" },
-    { "id": "minimax", "name": "MiniMax-Music3", "repo": "MiniMaxAI/MiniMax-Music3" },
-    { "id": "yue", "name": "YuE2-3B", "repo": "m-a-p/YuE2-3B" }
+    {
+      "id": "ace",
+      "name": "ACE-Music-V1-Flash",
+      "repo": "ACE-Music/ACE-Music-V1-Flash"
+    },
+    {
+      "id": "yue",
+      "name": "YuE2-3B",
+      "repo": "m-a-p/YuE2-3B"
+    }
   ],
-  "runs": [],
-  "recordings": {}
+  "runs": [
+    {
+      "id": "ace",
+      "model": "ACE-Music-V1-Flash",
+      "gpu": "RTX 3090 · 24 ГиБ",
+      "settings": "Описание звучания и подсказки в секциях. Темп задан через bpm, планирование ABC отключено.",
+      "metrics": "10 песен · 26,9 мин музыки · медиана 58,0 с на песню · 21,8 с на минуту музыки · пик 14,9 ГиБ VRAM · загрузка 82,4 с"
+    },
+    {
+      "id": "yue",
+      "model": "YuE2-3B",
+      "gpu": "RTX 3090 · 24 ГиБ",
+      "settings": "Стиль и темп переданы в style. Модель планирует мелодию и аккорды (cot = full).",
+      "metrics": "10 песен · 27,8 мин музыки · медиана 73,6 с на песню · 26,6 с на минуту музыки · пик 9,8 ГиБ VRAM · загрузка 11,8 с"
+    }
+  ],
+  "recordings": {
+    "01-ace-a": {
+      "run": "ace",
+      "seconds": 78.3,
+      "audio_seconds": 218.44,
+      "vram_mib": 15295,
+      "request": {
+        "caption": "Russian piano ballad. A mature contralto sings close and low over a quiet descending piano figure. The opening word of the refrain stretches across a bar as the melody climbs. A single cello echoes the second verse above a soft brush sweep. Piano returns alone under her breathy coda, leaving a beat of silence before the last line.",
+        "lyrics": "[Verse 1 - Low Contralto Over Piano Arpeggios]\nНа кухне стол придвинут к батарее,\nЗа окнами февраль рисует нас.\nТы говоришь, что я уже взрослею,\nИ учишь танцевать прощальный вальс.\n\nУ нас с тобой всего четыре шага\nОт холодильника и до окна.\nИ каждый раз, как я сбиваюсь с такта,\nТы говоришь, что это ты сама.\n\n[Chorus - Hold First Word, Rising Melody]\nМама, я всё помню, всё до мелочей.\nКак с твоей ладонью мне в руке теплей.\nТебе сегодня пятьдесят пять,\nА я хочу тебя на танец взять.\n\n[Verse 2 - Soft Cello Countermelody, Brushes]\nТы шила платье мне до самой зорьки,\nЧтоб я кружилась в нём на выпускном.\nТеперь я так же, в те же полчетвёртого,\nСижу над дочкиным подолом за столом.\n\nИ вот опять мы сдвинули посуду,\nМоя малышка смотрит из дверей.\nДавай сегодня я ведущей буду,\nА ты, родная, пой и молодей.\n\n[Chorus - Long First Vowel, Full Tone]\nМама, я всё помню, всё до мелочей.\nКак с твоей ладонью мне в руке теплей.\nТебе сегодня пятьдесят пять,\nА я хочу тебя на танец взять.\n\n[Outro - Piano Only, Pause Then Whisper Last Line]\nИ если ты собьёшься, не беда.\nЯ всем скажу, что это я.",
+        "seed": 1002,
+        "abc": false,
+        "bpm": 72,
+        "timesignature": 4
+      },
+      "duration": "3:38"
+    },
+    "01-yue-a": {
+      "run": "yue",
+      "seconds": 85.2,
+      "audio_seconds": 199.958667,
+      "vram_mib": 9190,
+      "request": {
+        "style": "Russian lyrics, adult contemporary piano ballad, smoky contralto, low intimate syllabic verse, gentle broken piano chords, long soaring chorus vowel, answering cello motif and wire brushes in second verse, one beat rest, whispered solo piano coda, 72 BPM, 4/4",
+        "lyrics": "[Verse]\nНа кухне стол придвинут к батарее,\nЗа окнами февраль рисует нас.\nТы говоришь, что я уже взрослею,\nИ учишь танцевать прощальный вальс.\n\nУ нас с тобой всего четыре шага\nОт холодильника и до окна.\nИ каждый раз, как я сбиваюсь с такта,\nТы говоришь, что это ты сама.\n\n[Chorus]\nМама, я всё помню, всё до мелочей.\nКак с твоей ладонью мне в руке теплей.\nТебе сегодня пятьдесят пять,\nА я хочу тебя на танец взять.\n\n[Verse]\nТы шила платье мне до самой зорьки,\nЧтоб я кружилась в нём на выпускном.\nТеперь я так же, в те же полчетвёртого,\nСижу над дочкиным подолом за столом.\n\nИ вот опять мы сдвинули посуду,\nМоя малышка смотрит из дверей.\nДавай сегодня я ведущей буду,\nА ты, родная, пой и молодей.\n\n[Chorus]\nМама, я всё помню, всё до мелочей.\nКак с твоей ладонью мне в руке теплей.\nТебе сегодня пятьдесят пять,\nА я хочу тебя на танец взять.\n\n[Outro]\nИ если ты собьёшься, не беда.\nЯ всем скажу, что это я.",
+        "cot": "full",
+        "seed": 1002
+      },
+      "duration": "3:20"
+    },
+    "02-ace-a": {
+      "run": "ace",
+      "seconds": 43.2,
+      "audio_seconds": 109.96,
+      "vram_mib": 15295,
+      "request": {
+        "caption": "Russian comedy rap with a grinning bass voice right on the pickup. Quick consonants skip over a lazy swung bass loop and a dry cracking snare. A single horn stab cuts the groove for half a bar at each joke. Friends punch out the name together and the rapper talks back. The beat stops for four gently spoken lines.",
+        "lyrics": "[Verse 1 - Low Male Rap, Clipped Syncopation]\nЛёха сказал, что для клёва важна подготовка.\nВзял два мангала, проектор, казан и духовку.\nВзял три мешка угля, ящик пивка, фонари,\nВыехал в полночь, чтоб к озеру быть до зари.\nСтавим палатку, на озере дремлет луна.\nЛёха, а где наши удочки? Пауза. Тишина.\nЛёха вздохнул и открыл багажник опять —\nРыбу мы, парни, сегодня пришли запекать!\n\n[Chorus - Friends Shout Name, Rapper Replies]\nЛёха! Тебе уже тридцать!\nКто разрешил тебе так торопиться?\nЛёха! Давай по одной!\nПо одной фотографии с трезвой роднёй!\n\n[Verse 2 - Double Time Flow, Half Bar Stops]\nПомнишь, палатку твою унесло на рассвете?\nТы заорал ей вдогонку, что там документы!\nВитя на лодке, Серёга по пояс в воде,\nЯ в это время снимаю спасателей в деле.\nВышли на берег, открыли промокший карман.\nВ нём два чека, визитка и скидка на новый диван.\nТеперь у палатки почётная кличка «Орёл»,\nИ Витька ей якорь от лодки своей приобрёл.\n\n[Chorus - Crowd Calls, Solo Answer]\nЛёха! Тебе уже тридцать!\nКто разрешил тебе так торопиться?\nЛёха! Давай по одной!\nПо одной фотографии с трезвой роднёй!\n\n[Outro - Four Spoken Lines, Unaccompanied]\nА если в три ночи машина заглохнет в лесу,\nТы скажешь — Кидай геолокацию, трос захвачу.\nИ знай, если встанешь на трассе однажды ты сам,\nМы за тобою приедем. По всем полосам.",
+        "seed": 1004,
+        "abc": false,
+        "bpm": 98
+      },
+      "duration": "1:50"
+    },
+    "02-yue-a": {
+      "run": "yue",
+      "seconds": 76.0,
+      "audio_seconds": 174.878667,
+      "vram_mib": 9398,
+      "request": {
+        "style": "Russian lyrics, comic boom bap, deep male rhythmic speech, tight double time rhymes, swung bass loop, rim dry snare, chopped horn hit, half bar stop time punchlines, crowd calls name and rapper answers, quiet spoken signoff a cappella, 98 BPM",
+        "lyrics": "[Verse]\nЛёха сказал, что для клёва важна подготовка.\nВзял два мангала, проектор, казан и духовку.\nВзял три мешка угля, ящик пивка, фонари,\nВыехал в полночь, чтоб к озеру быть до зари.\nСтавим палатку, на озере дремлет луна.\nЛёха, а где наши удочки? Пауза. Тишина.\nЛёха вздохнул и открыл багажник опять —\nРыбу мы, парни, сегодня пришли запекать!\n\n[Chorus]\nЛёха! Тебе уже тридцать!\nКто разрешил тебе так торопиться?\nЛёха! Давай по одной!\nПо одной фотографии с трезвой роднёй!\n\n[Verse]\nПомнишь, палатку твою унесло на рассвете?\nТы заорал ей вдогонку, что там документы!\nВитя на лодке, Серёга по пояс в воде,\nЯ в это время снимаю спасателей в деле.\nВышли на берег, открыли промокший карман.\nВ нём два чека, визитка и скидка на новый диван.\nТеперь у палатки почётная кличка «Орёл»,\nИ Витька ей якорь от лодки своей приобрёл.\n\n[Chorus]\nЛёха! Тебе уже тридцать!\nКто разрешил тебе так торопиться?\nЛёха! Давай по одной!\nПо одной фотографии с трезвой роднёй!\n\n[Outro]\nА если в три ночи машина заглохнет в лесу,\nТы скажешь — Кидай геолокацию, трос захвачу.\nИ знай, если встанешь на трассе однажды ты сам,\nМы за тобою приедем. По всем полосам.",
+        "cot": "full",
+        "seed": 1004
+      },
+      "duration": "2:55"
+    },
+    "03-ace-a": {
+      "run": "ace",
+      "seconds": 61.9,
+      "audio_seconds": 167.36,
+      "vram_mib": 15297,
+      "request": {
+        "caption": "Russian wedding duet. A clear alto opens alone over a repeating picked guitar figure. A tenor takes the entire second verse above a soft synth pad and muted kick. Their refrain pairs the tune with a voice a third higher. They alternate single lines from the woman onward in the bridge and land together in the original key.",
+        "lyrics": "[Verse 1 - Female Solo, Picked Guitar]\nВ гардеробе кафе у метро\nЯ схватила чужое пальто.\nА в кармане — билет на футбол\nИ записка «Купить молоко».\nВ рукавах утонули ладони,\nЯ вернулась, смеясь, на порог.\nТам стоял ты в моём капюшоне\nИ застегнуться никак не мог.\n\n[Chorus - Two Voices, Third Above Melody]\nТеперь у нас одна фамилия,\nНа двух билетах в Новый год.\nА нас с тобой за старой вывеской\nВсё тот же стол у входа ждёт.\nИ если мы опять случайно\nЧужое с вешалки возьмём,\nУ нас с тобой одна дорога,\nОдин подъезд, один наш дом.\n\n[Verse 2 - Male Solo, Muted Kick And Pad]\nЯ тогда заказал ещё чай,\nА потом ещё чай, а потом\nТы сказала — Дим, давай\nВ следующий раз уже кофе попьём?\nТри зимы я в тебя влюбляюсь,\nВот и загс, и сирень у крыльца.\nНастя, я, как тогда, смущаюсь,\nПрячу в кулаке два кольца.\n\n[Bridge - Trade Lines, Woman First]\nТы купил молоко?\nЯ купил нам цветы.\nКто у нас за рулём?\nНу конечно же, ты!\n\n[Final Chorus - Duet In Thirds, Same Key Resolve]\nТеперь у нас одна фамилия,\nНа двух билетах в Новый год.\nА нас с тобой за старой вывеской\nВсё тот же стол у входа ждёт.\nИ если мы опять случайно\nЧужое с вешалки возьмём,\nУ нас с тобой одна дорога,\nОдин подъезд, один наш дом.",
+        "seed": 1006,
+        "abc": false,
+        "bpm": 88
+      },
+      "duration": "2:47"
+    },
+    "03-yue-a": {
+      "run": "yue",
+      "seconds": 68.4,
+      "audio_seconds": 151.198667,
+      "vram_mib": 9400,
+      "request": {
+        "style": "Russian lyrics, acoustic wedding pop, clear female solo opening, warm tenor solo second verse, two part upper thirds hook, ringing fingerstyle guitar, airy synth blanket, soft kick downbeats, woman then man trading bridge lines, same key duet cadence, 88 BPM",
+        "lyrics": "[Verse]\nВ гардеробе кафе у метро\nЯ схватила чужое пальто.\nА в кармане — билет на футбол\nИ записка «Купить молоко».\nВ рукавах утонули ладони,\nЯ вернулась, смеясь, на порог.\nТам стоял ты в моём капюшоне\nИ застегнуться никак не мог.\n\n[Chorus]\nТеперь у нас одна фамилия,\nНа двух билетах в Новый год.\nА нас с тобой за старой вывеской\nВсё тот же стол у входа ждёт.\nИ если мы опять случайно\nЧужое с вешалки возьмём,\nУ нас с тобой одна дорога,\nОдин подъезд, один наш дом.\n\n[Verse]\nЯ тогда заказал ещё чай,\nА потом ещё чай, а потом\nТы сказала — Дим, давай\nВ следующий раз уже кофе попьём?\nТри зимы я в тебя влюбляюсь,\nВот и загс, и сирень у крыльца.\nНастя, я, как тогда, смущаюсь,\nПрячу в кулаке два кольца.\n\n[Bridge]\nТы купил молоко?\nЯ купил нам цветы.\nКто у нас за рулём?\nНу конечно же, ты!\n\n[Chorus]\nТеперь у нас одна фамилия,\nНа двух билетах в Новый год.\nА нас с тобой за старой вывеской\nВсё тот же стол у входа ждёт.\nИ если мы опять случайно\nЧужое с вешалки возьмём,\nУ нас с тобой одна дорога,\nОдин подъезд, один наш дом.",
+        "cot": "full",
+        "seed": 1006
+      },
+      "duration": "2:31"
+    },
+    "04-ace-a": {
+      "run": "ace",
+      "seconds": 45.1,
+      "audio_seconds": 126.04,
+      "vram_mib": 15297,
+      "request": {
+        "caption": "Russian children's space song in bouncing 6/8. A bright soprano tells the story over plucked strings and two chiming xylophone notes. Flute curls around her questions and children sing the answers. Sliding trombone punctuates the countdown to liftoff. The last refrain grows into a loud choir with a short birthday cheer.",
+        "lyrics": "[Intro - Articulate Launch Countdown]\nШлем надет? Надет!\nСъеден весь обед? Нет!\nТри, два, один — полетели!\n\n[Verse 1 - Storytelling Soprano, Pizzicato]\nНа торте шесть свечек, седьмая сбежала,\nОна за окошком звездою сияла.\nМатвей из коробки построил ракету,\nА Барсику выдал два ценных предмета —\nКулёк с бутербродами, карту Луны.\nКоты в экспедициях очень нужны!\n\n[Chorus - Soprano Questions, Children Reply]\nКто тут главный? Наш Матвей!\nКто усатый? Бармалей?\nНет, конечно, Барсик!\nВ полосатой каске!\nСколько лет сегодня нам?\nСемь! Считайте по огням!\n\n[Verse 2 - Flute Runs, Trombone Slides]\nНа кольцах Сатурна, сверкая огнём,\nКаталась свеча на коньках с ветерком.\nМатвей ей сказал — Мы тебя заждались!\nОна засмеялась и прыгнула вниз.\nМатвей говорит — Перекусим, дружок?\nА кот ему тянет пустой узелок.\n\n[Chorus - Louder Call And Response]\nКто тут главный? Наш Матвей!\nКто усатый? Бармалей?\nНет, конечно, Барсик!\nВ полосатой каске!\nСколько лет сегодня нам?\nСемь! Считайте по огням!\n\n[Outro - Short Children's Choir Cheer]\nНа торте семь огоньков, как планеты.\nС днём рождения, капитан!\nЗагадай желанье по секрету.\nА кусочек торта — нам!",
+        "seed": 1008,
+        "abc": false,
+        "bpm": 116,
+        "timesignature": 6
+      },
+      "duration": "2:06"
+    },
+    "04-yue-a": {
+      "run": "yue",
+      "seconds": 71.3,
+      "audio_seconds": 161.798667,
+      "vram_mib": 9466,
+      "request": {
+        "style": "Russian lyrics, playful orchestral space adventure for children, lilting compound bounce, bright storytelling soprano, children answering in chorus, xylophone ostinato, pizzicato strings, fluttering flute, comic trombone slides, crisp launch countdown, exuberant choir salute, 116 BPM, 6/8",
+        "lyrics": "[Intro]\nШлем надет? Надет!\nСъеден весь обед? Нет!\nТри, два, один — полетели!\n\n[Verse]\nНа торте шесть свечек, седьмая сбежала,\nОна за окошком звездою сияла.\nМатвей из коробки построил ракету,\nА Барсику выдал два ценных предмета —\nКулёк с бутербродами, карту Луны.\nКоты в экспедициях очень нужны!\n\n[Chorus]\nКто тут главный? Наш Матвей!\nКто усатый? Бармалей?\nНет, конечно, Барсик!\nВ полосатой каске!\nСколько лет сегодня нам?\nСемь! Считайте по огням!\n\n[Verse]\nНа кольцах Сатурна, сверкая огнём,\nКаталась свеча на коньках с ветерком.\nМатвей ей сказал — Мы тебя заждались!\nОна засмеялась и прыгнула вниз.\nМатвей говорит — Перекусим, дружок?\nА кот ему тянет пустой узелок.\n\n[Chorus]\nКто тут главный? Наш Матвей!\nКто усатый? Бармалей?\nНет, конечно, Барсик!\nВ полосатой каске!\nСколько лет сегодня нам?\nСемь! Считайте по огням!\n\n[Outro]\nНа торте семь огоньков, как планеты.\nС днём рождения, капитан!\nЗагадай желанье по секрету.\nА кусочек торта — нам!",
+        "cot": "full",
+        "seed": 1008
+      },
+      "duration": "2:42"
+    },
+    "05-ace-a": {
+      "run": "ace",
+      "seconds": 54.2,
+      "audio_seconds": 152.0,
+      "vram_mib": 15299,
+      "request": {
+        "caption": "Russian eighties disco. A checkout chirp clicks into the kick pattern. A confident mezzo enunciates every syllable against bouncing bass octaves, scratchy funk guitar and sharp string chords. Three women echo the ends of her hook. The band cuts to a narrow loudspeaker announcement before the kick brings the chorus back.",
+        "lyrics": "[Intro - Checkout Chirp On Pickup, Four Beat Kick]\n\n[Verse 1 - Clear Female Lead, Octave Bass]\nЗа стеклом метёт, а в зале жарко,\nМандарины катятся гурьбой.\nЗа кассой номер три поёт Тамарка,\nПробивает праздник нам с тобой.\nВитя из подсобки тащит ёлку,\nЛена вешает звезду на скотч.\nДо конца осталось нам немного,\nА потом танцуем мы всю ночь!\n\n[Chorus - Female Trio Echoes Last Words]\nПятёрочка на Ленина, танцует весь район!\nНа ленте ананас и целый батальон\nЗелёного горошка для праздничных салатов.\nС Новым годом, девчонки! С Новым годом, ребята!\n\n[Verse 2 - Precise Names, String Hits]\nТатьяна Викторовна машет нам рукой,\nИ кассы подпевают ей наперебой.\nУ Паши на тележке едет Дед Мороз,\nКому-то он последнюю сметану вёз.\nНа стареньких часах уже без пяти десять,\nЕщё одну гирлянду мы успеем повесить.\nПоследний покупатель крикнул, выйдя на снег, —\nСпасибо вам за этот год и за горячий хлеб!\n\n[Bridge - Spoken Store Announcement, Band Stops]\nВнимание, коллеги!\nНа завтра поступил заказ.\nДвенадцать месяцев удачи\nДля каждого из нас!\n\n[Final Chorus - Full Disco Groove, Trio Echoes]\nПятёрочка на Ленина, танцует весь район!\nНа ленте ананас и целый батальон\nЗелёного горошка для праздничных салатов.\nС Новым годом, девчонки! С Новым годом, ребята!",
+        "seed": 1010,
+        "abc": false,
+        "bpm": 122
+      },
+      "duration": "2:32"
+    },
+    "05-yue-a": {
+      "run": "yue",
+      "seconds": 81.0,
+      "audio_seconds": 182.398667,
+      "vram_mib": 9820,
+      "request": {
+        "style": "Russian lyrics, eighties dance floor disco, assertive female mezzo, precise syllables, checkout beep pickup, steady four on the floor, octave bass skips, sixteenth note funk guitar, bright string hits, female trio echoing line tails, spoken public address breakdown, dance reprise, 122 BPM",
+        "lyrics": "[Verse]\nЗа стеклом метёт, а в зале жарко,\nМандарины катятся гурьбой.\nЗа кассой номер три поёт Тамарка,\nПробивает праздник нам с тобой.\nВитя из подсобки тащит ёлку,\nЛена вешает звезду на скотч.\nДо конца осталось нам немного,\nА потом танцуем мы всю ночь!\n\n[Chorus]\nПятёрочка на Ленина, танцует весь район!\nНа ленте ананас и целый батальон\nЗелёного горошка для праздничных салатов.\nС Новым годом, девчонки! С Новым годом, ребята!\n\n[Verse]\nТатьяна Викторовна машет нам рукой,\nИ кассы подпевают ей наперебой.\nУ Паши на тележке едет Дед Мороз,\nКому-то он последнюю сметану вёз.\nНа стареньких часах уже без пяти десять,\nЕщё одну гирлянду мы успеем повесить.\nПоследний покупатель крикнул, выйдя на снег, —\nСпасибо вам за этот год и за горячий хлеб!\n\n[Bridge]\nВнимание, коллеги!\nНа завтра поступил заказ.\nДвенадцать месяцев удачи\nДля каждого из нас!\n\n[Chorus]\nПятёрочка на Ленина, танцует весь район!\nНа ленте ананас и целый батальон\nЗелёного горошка для праздничных салатов.\nС Новым годом, девчонки! С Новым годом, ребята!",
+        "cot": "full",
+        "seed": 1010
+      },
+      "duration": "3:02"
+    },
+    "06-ace-a": {
+      "run": "ace",
+      "seconds": 73.2,
+      "audio_seconds": 204.8,
+      "vram_mib": 15299,
+      "request": {
+        "caption": "Live Russian chanson in a small wood room. A raspy baritone slides from speech into melody against a fingerpicked seven-string guitar. Quiet bayan phrases answer over upright bass and brushed snare. The chorus rings out easily. The band leaves space after the quoted line and the guitarist plays out the last phrase alone.",
+        "lyrics": "[Verse 1 - Conversational Baritone, Seven Strings]\nСирень цветёт, и воробьи галдят,\nУ гаража всё та же наша «Нива».\nЯ помню, ровно двадцать лет назад\nТы дал мне ключ с улыбкой шаловливой.\n\nНа том подъёме я раз десять глох,\nИ руки у меня ходили ходуном.\nТы тихо произнёс — Я с тобой, сынок.\nИ мы с тобой осилили подъём.\n\n[Chorus - Easy Open Notes, Soft Bayan Answers]\nБатя, за тебя, за твои шестьдесят,\nЗа ладони, в которых ключи не скользят.\nЗа дорогу на дачу, за чай у огня,\nЗа то, что всегда ты верил в меня.\n\n[Verse 2 - Brief Silence After Quoted Phrase]\nУж двадцать лет, как я за тем рулём,\nА ты всё смотришь, как беру подъёмы.\nЗа поворотом нас встречает дом,\nИ пахнет дымом, яблоком и мёдом.\n\nИ внук твой на крыльце стоит с ключом,\nДа так знакомо щурится на солнце.\nА мы с тобою сразу о своём —\nКогда же он до педалей дотянется?\n\n[Chorus - Unforced Baritone, Brushes]\nБатя, за тебя, за твои шестьдесят,\nЗа ладони, в которых ключи не скользят.\nЗа дорогу на дачу, за чай у огня,\nЗа то, что всегда ты верил в меня.\n\n[Outro - Fingerpicked Guitar Postlude]\nИ если станет круче поворот,\nЯ с тобой, отец. Давай, вперёд.",
+        "seed": 1012,
+        "abc": false,
+        "bpm": 78
+      },
+      "duration": "3:25"
+    },
+    "06-yue-a": {
+      "run": "yue",
+      "seconds": 96.2,
+      "audio_seconds": 219.438667,
+      "vram_mib": 9776,
+      "request": {
+        "style": "Russian lyrics, live Russian chanson, grainy male baritone, close talking melody, seven string acoustic guitar rolling arpeggios, quiet bayan replies, upright bass and brushes, open relaxed refrain, brief silence after quoted words, guitar solo tail, 78 BPM",
+        "lyrics": "[Verse]\nСирень цветёт, и воробьи галдят,\nУ гаража всё та же наша «Нива».\nЯ помню, ровно двадцать лет назад\nТы дал мне ключ с улыбкой шаловливой.\n\nНа том подъёме я раз десять глох,\nИ руки у меня ходили ходуном.\nТы тихо произнёс — Я с тобой, сынок.\nИ мы с тобой осилили подъём.\n\n[Chorus]\nБатя, за тебя, за твои шестьдесят,\nЗа ладони, в которых ключи не скользят.\nЗа дорогу на дачу, за чай у огня,\nЗа то, что всегда ты верил в меня.\n\n[Verse]\nУж двадцать лет, как я за тем рулём,\nА ты всё смотришь, как беру подъёмы.\nЗа поворотом нас встречает дом,\nИ пахнет дымом, яблоком и мёдом.\n\nИ внук твой на крыльце стоит с ключом,\nДа так знакомо щурится на солнце.\nА мы с тобою сразу о своём —\nКогда же он до педалей дотянется?\n\n[Chorus]\nБатя, за тебя, за твои шестьдесят,\nЗа ладони, в которых ключи не скользят.\nЗа дорогу на дачу, за чай у огня,\nЗа то, что всегда ты верил в меня.\n\n[Outro]\nИ если станет круче поворот,\nЯ с тобой, отец. Давай, вперёд.",
+        "cot": "full",
+        "seed": 1012
+      },
+      "duration": "3:39"
+    },
+    "07-ace-a": {
+      "run": "ace",
+      "seconds": 44.2,
+      "audio_seconds": 124.84,
+      "vram_mib": 15303,
+      "request": {
+        "caption": "Russian folk couplets in a fast two-step. A young woman and a young man trade four lines at a time with crisp word endings. The bayan squeezes in short runs between turns against choppy balalaika, wooden spoons and stamping feet. An older woman belts the bridge with a sly laugh in her voice. The room sings the hook together.",
+        "lyrics": "[Verse 1 - Young Woman Then Young Man, Bayan Fills]\nСобрались сегодня внуки\nНашу Нину поздравлять.\nТолько взяли ложки в руки —\nНина первая плясать!\n\nМы малины для варенья\nНабрали с утра ведро.\nДо калитки доносили —\nУцелело только дно!\n\n[Chorus - Everyone In Unison, Stomps]\nЭх, поддай, гармонь!\nБабушка Нина — огонь!\nСемьдесят пять, семьдесят пять,\nА попробуй-ка догнать!\n\n[Verse 2 - Alternate Quatrains, Crisp Endings]\nУ соседки огурцы,\nУ бабули кабачки.\nПоменялись урожаем —\nЕле вынесли мешки!\n\nШагомер купили Нине,\nЧтоб шаги её считать.\nОн к обеду взвыл на грядке —\nДай, бабуля, полежать!\n\n[Bridge - Older Woman Solo, Strong Chest Voice]\nРасступись, мои родные,\nДайте бабке слово!\nПироги мои остыли,\nНапеку вам снова!\n\n[Final Chorus - Whole Room, Spoons And Bayan]\nЭх, поддай, гармонь!\nБабушка Нина — огонь!\nСемьдесят пять, семьдесят пять,\nА попробуй-ка догнать!",
+        "seed": 1014,
+        "abc": false,
+        "bpm": 146,
+        "timesignature": 2
+      },
+      "duration": "2:05"
+    },
+    "07-yue-a": {
+      "run": "yue",
+      "seconds": 63.4,
+      "audio_seconds": 140.878667,
+      "vram_mib": 9772,
+      "request": {
+        "style": "Russian lyrics, Russian chastushki, lively two beat folk dance, young female and male alternating quatrains, quick clear word endings, bayan lead, balalaika strums, wooden spoon clicks and stomps, short folk fills, bold elderly woman bridge, everyone singing refrain, 146 BPM, 2/4",
+        "lyrics": "[Verse]\nСобрались сегодня внуки\nНашу Нину поздравлять.\nТолько взяли ложки в руки —\nНина первая плясать!\n\nМы малины для варенья\nНабрали с утра ведро.\nДо калитки доносили —\nУцелело только дно!\n\n[Chorus]\nЭх, поддай, гармонь!\nБабушка Нина — огонь!\nСемьдесят пять, семьдесят пять,\nА попробуй-ка догнать!\n\n[Verse]\nУ соседки огурцы,\nУ бабули кабачки.\nПоменялись урожаем —\nЕле вынесли мешки!\n\nШагомер купили Нине,\nЧтоб шаги её считать.\nОн к обеду взвыл на грядке —\nДай, бабуля, полежать!\n\n[Bridge]\nРасступись, мои родные,\nДайте бабке слово!\nПироги мои остыли,\nНапеку вам снова!\n\n[Chorus]\nЭх, поддай, гармонь!\nБабушка Нина — огонь!\nСемьдесят пять, семьдесят пять,\nА попробуй-ка догнать!",
+        "cot": "full",
+        "seed": 1014
+      },
+      "duration": "2:21"
+    },
+    "08-ace-a": {
+      "run": "ace",
+      "seconds": 53.1,
+      "audio_seconds": 129.52,
+      "vram_mib": 15305,
+      "request": {
+        "caption": "Russian pop punk. A school bell rings once into a palm-muted eighth-note riff. A young male singer snaps out short lines over a racing backbeat. Classmates of both sexes burst in over wide distorted guitars and crash cymbals. The full dedication is spoken slowly in silence. The final shout cuts off with the band.",
+        "lyrics": "[Intro - One School Bell Hit, Muted Guitar Pickup]\n\n[Verse 1 - Young Male Solo, Tight Short Phrases]\nНа часах восемь тридцать одна,\nМы летим через чёрный вход.\nГардеробщица смотрит из окна,\nУлыбается нам и поёт —\nНу, ребята, опять проспали!\nУлыбаемся ей в ответ.\nВ первый раз мы сюда бежали,\nЧтобы крикнуть вам всем «Привет!»\n\n[Chorus - Mixed Class Choir, Open Crashes]\nЭй, одиннадцатый «Б»!\nДержи мне место на Камчатке!\nМы нацарапали на парте в сентябре —\nДотянуть бы до лета!\nЭй, одиннадцатый «Б»!\nКто знал, что так коротко лето?\nЗвенит звонок, а мы всё тут.\nПускай ещё пять минут!\n\n[Verse 2 - Muted Downstrokes, Solo Lead]\nКто-то завтра умчится в Казань,\nКто-то в Питер, а кто куда.\nОбещаем друг другу встречаться\nКаждый май у входа сюда.\nУ доски, где летали тряпки,\nВстал наш самый отъявленный шут.\nИ читает стихи по шпаргалке.\nВ первый раз ему хлопают тут.\n\n[Bridge - Unaccompanied Speech, Full Name Slowly]\nЕлена Александровна,\nС выпуском и вас!\nВы знали, что мы справимся,\nЗадолго до нас.\n\n[Final Chorus - Full Band And Class, Hard Stop]\nЭй, одиннадцатый «Б»!\nДержи мне место на Камчатке!\nМы нацарапали на парте в сентябре —\nДотянуть бы до лета!\nЭй, одиннадцатый «Б»!\nКто знал, что так коротко лето?\nЗвенит звонок, а мы всё тут.\nПускай ещё пять минут!",
+        "seed": 1016,
+        "abc": false,
+        "bpm": 168
+      },
+      "duration": "2:10"
+    },
+    "08-yue-a": {
+      "run": "yue",
+      "seconds": 53.9,
+      "audio_seconds": 117.078667,
+      "vram_mib": 9582,
+      "request": {
+        "style": "Russian lyrics, fast school pop punk, lone school bell hit, palm muted electric riff, youthful male short punchy lines, mixed class gang vocals, wide distorted power chords, open cymbals, exposed spoken dedication with precise names, explosive hook and dead stop, 168 BPM",
+        "lyrics": "[Verse]\nНа часах восемь тридцать одна,\nМы летим через чёрный вход.\nГардеробщица смотрит из окна,\nУлыбается нам и поёт —\nНу, ребята, опять проспали!\nУлыбаемся ей в ответ.\nВ первый раз мы сюда бежали,\nЧтобы крикнуть вам всем «Привет!»\n\n[Chorus]\nЭй, одиннадцатый «Б»!\nДержи мне место на Камчатке!\nМы нацарапали на парте в сентябре —\nДотянуть бы до лета!\nЭй, одиннадцатый «Б»!\nКто знал, что так коротко лето?\nЗвенит звонок, а мы всё тут.\nПускай ещё пять минут!\n\n[Verse]\nКто-то завтра умчится в Казань,\nКто-то в Питер, а кто куда.\nОбещаем друг другу встречаться\nКаждый май у входа сюда.\nУ доски, где летали тряпки,\nВстал наш самый отъявленный шут.\nИ читает стихи по шпаргалке.\nВ первый раз ему хлопают тут.\n\n[Bridge]\nЕлена Александровна,\nС выпуском и вас!\nВы знали, что мы справимся,\nЗадолго до нас.\n\n[Chorus]\nЭй, одиннадцатый «Б»!\nДержи мне место на Камчатке!\nМы нацарапали на парте в сентябре —\nДотянуть бы до лета!\nЭй, одиннадцатый «Б»!\nКто знал, что так коротко лето?\nЗвенит звонок, а мы всё тут.\nПускай ещё пять минут!",
+        "cot": "full",
+        "seed": 1016
+      },
+      "duration": "1:57"
+    },
+    "09-ace-a": {
+      "run": "ace",
+      "seconds": 65.4,
+      "audio_seconds": 188.04,
+      "vram_mib": 15305,
+      "request": {
+        "caption": "Russian lullaby with a single hushed male voice. A thumbed bass note and two soft nylon guitar notes rock in three. The tune drifts between nearby pitches, leaving each exhale audible. An isolated music box chime glints high above. The voice stays barely above a whisper and closes into a fading hum.",
+        "lyrics": "[Verse 1 - Solo Male Pianissimo, Nylon Strings]\nЛуна засыпает в окошке,\nЗа шторой синеет рассвет.\nЯ пальцем коснулся ладошки,\nТы сжала его в ответ.\n\nЯ куртку забыл в коридоре,\nЗабыл, что хотел вам сказать.\nЯ думал, нас двое, нас двое,\nА надо до трёх сосчитать.\n\n[Chorus - Three Note Rocking Tune]\nДобро пожаловать, София.\nСпи, маленькая моя.\nВот мама, вот ты, вот я.\nВот вся наша семья.\n\n[Verse 2 - Soft Exhales, Sparse Music Box]\nЛюбимая, ты задремала,\nА я посижу, отдыхай.\nС рождением дочки, родная.\nТы спи, я спою баю-бай.\n\nУ дочки твои ресницы,\nИ я, чтобы их разглядеть,\nБоюсь даже пошевелиться,\nНо всё-таки пробую петь.\n\n[Chorus - Same Quiet Solo, Gentle Diction]\nДобро пожаловать, София.\nСпи, маленькая моя.\nВот мама, вот ты, вот я.\nВот вся наша семья.\n\n[Outro - Closed Mouth Hum Fading Out]\nРаз, два, три.\nСпи.",
+        "seed": 1018,
+        "abc": false,
+        "bpm": 60,
+        "timesignature": 3
+      },
+      "duration": "3:08"
+    },
+    "09-yue-a": {
+      "run": "yue",
+      "seconds": 55.8,
+      "audio_seconds": 123.318667,
+      "vram_mib": 9474,
+      "request": {
+        "style": "Russian lyrics, drumless acoustic lullaby, lone breathy male near whisper, very narrow rocking melody, nylon guitar triple arpeggio, occasional high music box ping, close audible breaths, even pianissimo, closed mouth hum fading away, 60 BPM, 3/4",
+        "lyrics": "[Verse]\nЛуна засыпает в окошке,\nЗа шторой синеет рассвет.\nЯ пальцем коснулся ладошки,\nТы сжала его в ответ.\n\nЯ куртку забыл в коридоре,\nЗабыл, что хотел вам сказать.\nЯ думал, нас двое, нас двое,\nА надо до трёх сосчитать.\n\n[Chorus]\nДобро пожаловать, София.\nСпи, маленькая моя.\nВот мама, вот ты, вот я.\nВот вся наша семья.\n\n[Verse]\nЛюбимая, ты задремала,\nА я посижу, отдыхай.\nС рождением дочки, родная.\nТы спи, я спою баю-бай.\n\nУ дочки твои ресницы,\nИ я, чтобы их разглядеть,\nБоюсь даже пошевелиться,\nНо всё-таки пробую петь.\n\n[Chorus]\nДобро пожаловать, София.\nСпи, маленькая моя.\nВот мама, вот ты, вот я.\nВот вся наша семья.\n\n[Outro]\nРаз, два, три.\nСпи.",
+        "cot": "full",
+        "seed": 1018
+      },
+      "duration": "2:03"
+    },
+    "10-ace-a": {
+      "run": "ace",
+      "seconds": 68.7,
+      "audio_seconds": 192.04,
+      "vram_mib": 15305,
+      "request": {
+        "caption": "Russian club EDM with a clear, energetic female lead. Her verse rides a lone pumping bass note. Snare rolls tighten beneath the countdown and she sings the whole hook in one arc. One silent beat opens each instrumental drop with a bright saw melody over deep bass. A group of women takes the last hook in unison.",
+        "lyrics": "[Verse 1 - Female Solo, Bare Bass Pulse]\nБез минуты полночь. Гаснет зал.\nУ тебя на куртке тает снег.\nКто-то у дверей тебе сказал,\nЧто сегодня здесь концерта нет.\nТы смеёшься — я же слышу бас!\nКто-то рядом прячет за спиной\nВосемнадцать маленьких огней.\nПодойди поближе, мы с тобой.\n\n[Pre-Chorus - Countdown, Rising Snare Roll]\nВыше руки, ближе круг,\nСлышишь сердца громкий стук?\nТри, два, один!\n\n[Chorus - Full Hook, One Beat Stop]\nСегодня твоя ночь, Карина!\nВосемнадцать! Лови этот свет!\nИ танцуй так неповторимо,\nЧтобы город качался в ответ.\n\n[Instrumental Break - Instrumental Saw Lead And Sub Bass]\n\n[Verse 2 - Clear Solo, Stripped Pulse]\nПомнишь карту мира на стене?\nСиним обведён морской вокзал.\nТы хотела босиком к волне,\nЧтобы ветер волосы трепал.\nА теперь в конверте у зеркала\nЧетыре билета на юг лежат.\nПервый поезд в шесть ноль пять.\nУ нас ещё шесть часов танцевать!\n\n[Pre-Chorus - Countdown Over Snare Crescendo]\nВыше руки, ближе круг,\nСлышишь сердца громкий стук?\nТри, два, один!\n\n[Chorus - Unbroken Hook, One Beat Silence]\nСегодня твоя ночь, Карина!\nВосемнадцать! Лови этот свет!\nИ танцуй так неповторимо,\nЧтобы город качался в ответ.\n\n[Instrumental Break - Instrumental Synth Melody, Heavy Bass]\n\n[Outro - Women Chant Full Hook Together]\nС днём рождения!\nСегодня твоя ночь, Карина!",
+        "seed": 1020,
+        "abc": false,
+        "bpm": 128
+      },
+      "duration": "3:12"
+    },
+    "10-yue-a": {
+      "run": "yue",
+      "seconds": 87.5,
+      "audio_seconds": 197.998667,
+      "vram_mib": 10018,
+      "request": {
+        "style": "Russian lyrics, melodic club edm, bright articulate female belting, bare pulsing bass verse, countdown over accelerating snare roll, full phrase vocal hook, one beat silence, instrumental saw lead drops with heavy sub bass, female friends in unison finale, 128 BPM",
+        "lyrics": "[Verse]\nБез минуты полночь. Гаснет зал.\nУ тебя на куртке тает снег.\nКто-то у дверей тебе сказал,\nЧто сегодня здесь концерта нет.\nТы смеёшься — я же слышу бас!\nКто-то рядом прячет за спиной\nВосемнадцать маленьких огней.\nПодойди поближе, мы с тобой.\n\n[Pre-Chorus]\nВыше руки, ближе круг,\nСлышишь сердца громкий стук?\nТри, два, один!\n\n[Chorus]\nСегодня твоя ночь, Карина!\nВосемнадцать! Лови этот свет!\nИ танцуй так неповторимо,\nЧтобы город качался в ответ.\n\n[Instrumental]\n\n[Verse]\nПомнишь карту мира на стене?\nСиним обведён морской вокзал.\nТы хотела босиком к волне,\nЧтобы ветер волосы трепал.\nА теперь в конверте у зеркала\nЧетыре билета на юг лежат.\nПервый поезд в шесть ноль пять.\nУ нас ещё шесть часов танцевать!\n\n[Pre-Chorus]\nВыше руки, ближе круг,\nСлышишь сердца громкий стук?\nТри, два, один!\n\n[Chorus]\nСегодня твоя ночь, Карина!\nВосемнадцать! Лови этот свет!\nИ танцуй так неповторимо,\nЧтобы город качался в ответ.\n\n[Instrumental]\n\n[Outro]\nС днём рождения!\nСегодня твоя ночь, Карина!",
+        "cot": "full",
+        "seed": 1020
+      },
+      "duration": "3:18"
+    }
+  }
 }

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Аналоги Suno — 10 песен, 3 модели · Нейропатруль</title>
-  <meta name="description" content="Как ACE-Music, MiniMax-Music3 и YuE2-3B справляются с русским вокалом? Десять оригинальных песен, промпты и таблица для сравнения записей.">
+  <title>Аналоги Suno — 10 песен, 2 модели · Нейропатруль</title>
+  <meta name="description" content="Как ACE-Music-V1-Flash и YuE2-3B справляются с русским вокалом? Десять оригинальных песен, промпты и таблица для сравнения записей.">
   <meta name="theme-color" content="#070b1c">
   <link rel="canonical" href="https://nikitakashin.github.io/neuro-patrouille/suno/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Аналоги Suno · Нейропатруль">
-  <meta property="og:description" content="От частушек до клубного EDM. Проверяем три музыкальные модели на одних и тех же десяти песнях на русском языке.">
+  <meta property="og:description" content="От частушек до клубного EDM. Проверяем две музыкальные модели на одних и тех же десяти песнях на русском языке.">
   <meta property="og:image" content="https://nikitakashin.github.io/neuro-patrouille/suno/share.png">
   <meta property="og:url" content="https://nikitakashin.github.io/neuro-patrouille/suno/">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="music.css">
-  <script type="module" src="music.js"></script>
+  <link rel="stylesheet" href="music.css?v=2">
+  <script type="module" src="music.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">Перейти к таблице</a>
@@ -28,7 +28,7 @@
   <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
   <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></symbol>
@@ -52,7 +52,7 @@
     <div class="intro-copy">
       <div class="kicker"><svg aria-hidden="true"><use href="#compare"/></svg>Музыкальный тест</div>
       <h1 id="heading">Аналоги <em>Suno</em></h1>
-      <p>Десять песен на русском, от частушек до клубного EDM. Три модели получают одинаковые тексты и промпты. У каждой по две попытки на песню.</p>
+      <p>Десять песен на русском, от частушек до клубного EDM. У каждой песни две записи. Слова одинаковые, а промпт мы написали отдельно для каждой модели.</p>
       <div class="models" id="models" aria-label="Страницы моделей на Hugging Face"></div>
     </div>
     <div class="art"><img src="tape.svg" width="560" height="340" alt="" fetchpriority="high"></div>
@@ -64,32 +64,34 @@
         <button data-view="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#compare"/></svg>Сравнение</button>
       </div>
       <label class="find"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="filter" placeholder="Название, жанр, голос" aria-label="Найти по названию, жанру или вокалу"></label>
-      <a class="get" href="songs.json" download="neuro-patrouille-songs.json"><svg aria-hidden="true"><use href="#download"/></svg>Скачать JSON</a>
+      <a class="get" href="results.json" download="neuro-patrouille-results.json"><svg aria-hidden="true"><use href="#download"/></svg>Промпты JSON</a>
     </div>
     <p class="status" id="progress" role="status">Загружаем список песен…</p>
+    <div id="summary" hidden></div>
     <div id="grid"></div>
     <noscript>Для интерактивной таблицы нужен JavaScript. <a href="songs.json">Открыть тексты и промпты в JSON</a></noscript>
   </section>
   <section class="wrap method" id="method">
     <h2>Как сравниваем</h2>
     <div class="guide">
-      <div><h3>Одинаковые задания</h3><p>Для каждой песни фиксируем один текст, темп, вокал и аранжировку. Если модели нужен особый формат, отмечаем изменения в описании прогона.</p></div>
-      <div><h3>Две попытки</h3><p>Сохраняем версии A и B в порядке генерации. Если попытка сорвалась, помечаем сбой. Всего предусмотрено 60 попыток.</p></div>
+      <div><h3>Одни и те же слова</h3><p>Обе модели получили одинаковые строки на русском языке и общий замысел каждой песни. Для каждой пары мы задали одинаковый seed. На каждую модель приходится одна запись без отбора дублей.</p></div>
+      <div><h3>Два формата промпта</h3><p>ACE получила описание звучания и подсказки в заголовках секций. YuE2 получила список стилей и простую разметку. Темп для ACE передан числом, для YuE2 он указан в описании стиля.</p></div>
       <div><h3>Что слушать</h3><p>Проверяем слова, имена и ударения. Слушаем, меняются ли голоса в дуэте, попадает ли припев в нужный жанр и доходит ли песня до финала.</p></div>
     </div>
-    <details class="technical"><summary>Техника и стоимость генерации</summary>
-      <p>Для каждого прогона указываем модель, оборудование, настройки, число параллельных запросов, пик памяти и полное время с учётом повторов. Аренду за время теста делим на число пригодных записей. Длительность песни и время её генерации измеряем отдельно.</p>
+    <p class="sources"><a href="songs.json" download>Исходные задания и тексты</a> · <a href="results.json" download>Запросы и замеры</a></p>
+    <details class="technical"><summary>Оборудование и время генерации</summary>
+      <p>Записи генерировали последовательно на одной видеокарте. Время генерации включает получение исходного аудио. Загрузка модели и конвертация в MP3 в это время не входят. Пик памяти измеряли на всей видеокарте с интервалом около полусекунды.</p>
       <div id="runs"></div>
     </details>
   </section>
 </main>
 <footer class="wrap bottom"><a href="../">← На главную Нейропатруля</a><a href="https://github.com/nikitakashin/neuro-patrouille/tree/main/suno">Файлы на GitHub <svg aria-hidden="true"><use href="#open"/></svg></a></footer>
 <dialog id="song" aria-labelledby="song-title">
-  <div class="dialog-head"><div id="song-label"></div><button id="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="dialog-head"><div id="song-label"></div><div id="duo"></div><button id="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
   <div class="detail" id="detail"></div>
 </dialog>
 <div id="player" hidden>
-  <div class="wrap now"><div id="playing"></div><audio controls preload="none"></audio><a class="save" download aria-label="Скачать MP3"><svg aria-hidden="true"><use href="#download"/></svg></a><button id="stop" aria-label="Закрыть плеер"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="wrap now"><div id="playing"></div><audio controls preload="none"></audio><a class="save" download aria-label="Скачать MP3"><svg aria-hidden="true"><use href="#download"/></svg></a><button id="stop" aria-label="Закрыть плеер"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>

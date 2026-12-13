@@ -75,8 +75,7 @@ const html = (value) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const icon = (name) => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
-const versions = ["a", "b"];
-const trackId = (song, model, v) => [song.id, model.id, v].join("-");
+const trackId = (song, model) => song.id + "-" + model.id + "-a";
 const tracks = new Map();
 
 function cover(id) {
@@ -86,36 +85,24 @@ function cover(id) {
     <path fill="url(#g${id})" stroke="none" d="M0 0h64v64H0z"/><g color="#fffbe7">${shape}</g></svg>`;
 }
 function identity(s) {
-  return `<button class="identity" data-id="${s.id}" aria-label="Открыть текст и промпт песни «${html(s.title)}»">
+  return `<button class="identity" data-id="${s.id}" aria-label="Открыть текст и промпты песни «${html(s.title)}»">
     <span class="num">${s.id}</span>${cover(s.id)}<span><span class="title">${html(s.title)}</span>
     <span class="sub">${html(s.genre)} · ${s.bpm} BPM</span></span></button>`;
 }
 function modelName(m, small = false) {
   return `<span class="model-index ${m.id} ${small ? "mobile-label" : ""}">${html(m.name)}</span>`;
 }
-function cell(s, m) {
-  const comments = [];
-  const buttons = versions
-    .map((v) => {
-      const key = trackId(s, m, v);
-      const r = recordings[key];
-      const letter = v.toUpperCase();
-      if (!r)
-        return `<span class="version wait" aria-label="Версия ${letter} пока не записана">${letter} · —</span>`;
-      if (r.note) comments.push(`<p class="attempt">${letter} · ${html(r.note)}</p>`);
-      if (r.error) {
-        comments.push(`<p class="attempt">${letter} · ${html(r.error)}</p>`);
-        return `<span class="version failed">${letter} · сбой</span>`;
-      }
-      const meta = [r.duration, r.seconds != null ? "за " + r.seconds + " с" : "", r.run].filter(
-        Boolean,
-      );
-      if (meta.length)
-        comments.push(`<p class="attempt">${letter} · ${html(meta.join(" · "))}</p>`);
-      return `<button class="version play" data-track="${key}" aria-pressed="false">${icon("play")}${letter}</button>`;
-    })
-    .join("");
-  return `<td class="${m.id}">${modelName(m, true)}<div class="versions">${buttons}</div>${comments.join("")}</td>`;
+function playButton(key, shortName = "") {
+  return `<button class="version play" data-short="${shortName}" data-track="${key}" aria-pressed="false"></button>`;
+}
+function cell(s, m, compare) {
+  const key = trackId(s, m);
+  const r = recordings[key];
+  const stats = compare
+    ? `<p class="attempt">Генерация за ${r.seconds.toLocaleString("ru")} с · ${r.vram_mib.toLocaleString("ru")} МиБ</p>`
+    : "";
+  return `<td class="${m.id}">${modelName(m, true)}<div class="versions">${playButton(key)}
+    <a class="save" href="${tracks.get(key).url}" download aria-label="Скачать ${html(tracks.get(key).label)}">${icon("download")}</a></div>${stats}</td>`;
 }
 function draw() {
   const compare = activeView === "compare";
@@ -124,16 +111,11 @@ function draw() {
   const rows = songs.filter((s) =>
     norm([s.id, s.title, s.voice, s.genre, s.bpm, s.story].join(" ")).includes(q),
   );
-  const n = tracks.size,
-    total = songs.length * models.length * versions.length;
-  const failures = Object.values(recordings).filter((r) => r.error).length;
-  const state =
-    n === total
-      ? "Все записи доступны."
-      : n || failures
-        ? "Прочерк означает, что записи пока нет."
-        : "Тексты и промпты готовы. MP3 появятся после тестов.";
-  progress.innerHTML = `<span class="status-num ${n ? "ready" : ""}">${n} / ${total} MP3</span> <span>${state}${failures ? " Сбоев — " + failures + "." : ""}${q ? " Найдено песен — " + rows.length + "." : ""}</span>`;
+  $("#summary").hidden = !compare;
+  const hint = compare
+    ? "Под каждой записью указаны время генерации и пик видеопамяти."
+    : "Нажмите на название песни, чтобы открыть текст и оба промпта.";
+  progress.innerHTML = `<span class="status-num ready">${tracks.size} MP3</span> <span>${q ? "Найдено песен — " + rows.length + ". " : ""}${hint}</span>`;
   document
     .querySelectorAll("[data-view]")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === activeView));
@@ -142,20 +124,15 @@ function draw() {
       '<div class="empty">Песен по этому запросу нет. <button id="reset">Сбросить поиск</button></div>';
     return;
   }
-  const columns = compare ? models.map((m) => modelName(m)) : ["Вокал", "Что проверяем", "Задание"];
-  grid.innerHTML = `<table aria-label="${compare ? "Записи трёх моделей" : "Тестовые песни"}" class="${activeView}">
+  const columns = [...models.map((m) => modelName(m)), compare ? "Что слушать" : "Задание"];
+  grid.innerHTML = `<table aria-label="Записи двух моделей" class="${activeView}">
     <thead><tr><th scope="col">Песня</th>${columns.map((h) => '<th scope="col">' + h + "</th>").join("")}</tr></thead>
-    <tbody>${rows
-      .map(
-        (s) =>
-          `<tr><th scope="row">${identity(s)}</th>${
-            compare
-              ? models.map((m) => cell(s, m)).join("")
-              : `<td>${html(s.voice)}</td><td class="challenge">${html(tests[Number(s.id) - 1])}</td>
-      <td><button class="action" data-id="${s.id}">Текст и промпт ${icon("arrow")}</button></td>`
-          }</tr>`,
-      )
-      .join("")}</tbody></table>`;
+    <tbody>${rows.map((s) =>
+      `<tr><th scope="row">${identity(s)}</th>${models.map((m) => cell(s, m, compare)).join("")}
+      ${compare
+        ? `<td class="challenge">${html(tests[Number(s.id) - 1])}</td>`
+        : `<td><button class="action" data-id="${s.id}">Текст и промпты ${icon("arrow")}</button></td>`}
+      </tr>`).join("")}</tbody></table>`;
   paintPlayback();
 }
 
@@ -178,17 +155,38 @@ function showSong(s) {
   if (!dialog.open) returnTo = document.activeElement;
   $("#song-label").innerHTML =
     `<h2 id="song-title">${html(s.title)}</h2><span class="sub">${html(s.genre)} · ${s.bpm} BPM · ${html(s.voice)}</span>`;
-  const lyrics = html(s.lyrics).replace(/^\[.+?\]$/gm, '<span class="section-mark">$&</span>');
+  $("#duo").innerHTML = models.map((m) =>
+    `<div class="versions ${m.id}">${playButton(trackId(s, m), m.id === "ace" ? "ACE" : "YuE2")}</div>`
+  ).join("");
+  const marked = (text) => html(text).replace(/^\[.+?\]$/gm, '<span class="section-mark">$&</span>');
+  const values = { lyrics: s.lyrics, prompt: s.prompt };
   const button = (key, label = "Копировать") =>
     `<button class="copy" data-copy="${key}">${icon(key === "link" ? "link" : "copy")}${label}</button>`;
+  const prompts = models.map((m) => {
+    const key = trackId(s, m);
+    const { lyrics, caption, style, ...params } = recordings[key].request;
+    values[key] = caption || style;
+    values[key + "-request"] = JSON.stringify(recordings[key].request, null, 2);
+    const settings = Object.entries(params).map(([k, v]) => html(k + " = " + v)).join(" · ");
+    return `<section class="prompt ${m.id}">
+      <h3>${modelName(m)}</h3>
+      <p lang="en">${html(values[key])}</p>
+      <div class="settings">${settings}</div>
+      <details><summary>Текст с разметкой модели</summary><div class="lyrics">${marked(lyrics)}</div></details>
+      <div class="spec">${button(key, "Промпт")}${button(key + "-request", "Весь JSON")}</div>
+    </section>`;
+  }).join("");
   $("#detail").innerHTML = `<section><div class="spec"><h3>Текст песни</h3>${button("lyrics")}</div>
-      <div class="lyrics">${lyrics}</div></section>
-    <section class="brief"><div class="spec"><h3>Промпт</h3>${button("prompt")}</div>
-      <p>${html(s.prompt)}</p><p class="desc">${html(s.story)}</p>${button("link", "Ссылка на песню")}</section>`;
+      <div class="lyrics">${marked(s.lyrics)}</div></section>
+    <section class="brief"><h3>Что слушать</h3><p>${html(tests[Number(s.id) - 1])}</p>
+      <details><summary>Исходное задание</summary><p>${html(s.prompt)}</p>
+      <p class="desc">${html(s.story)}</p>${button("prompt")}</details>
+      ${prompts}${button("link", "Ссылка на песню")}</section>`;
   $("#detail").onclick = (e) => {
     const key = e.target.closest("[data-copy]")?.dataset.copy;
-    if (key) copy(key === "link" ? shareUrl() : s[key]);
+    if (key) copy(key === "link" ? shareUrl() : values[key]);
   };
+  paintPlayback();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -198,29 +196,32 @@ function syncHash() {
     showSong(song);
     return;
   }
-  if (dialog.open) dialog.close();
+  if (dialog.open) {
+    dialog.close();
+    if (location.hash === "#" + activeView) return;
+  }
   if (["#compare", "#songs"].includes(location.hash)) {
     activeView = location.hash.slice(1);
     draw();
-    $("#catalog").scrollIntoView();
+    if (!returnTo) $("#catalog").scrollIntoView();
   }
 }
 function closeSong() {
   if (history.state?.fromTable) history.back();
   else {
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(null, "", location.pathname + location.search + "#" + activeView);
     dialog.close();
   }
 }
 
 function paintPlayback() {
-  grid.querySelectorAll("[data-track]").forEach((b) => {
+  document.querySelectorAll("[data-track]").forEach((b) => {
     const info = tracks.get(b.dataset.track);
     const on = current === b.dataset.track && !audio.paused;
     const label = on ? "Пауза" : "Слушать";
     b.setAttribute("aria-pressed", on);
     b.setAttribute("aria-label", label + " · " + info.label);
-    b.innerHTML = icon(on ? "pause" : "play") + info.letter;
+    b.innerHTML = icon(on ? "pause" : "play") + [b.dataset.short, info.duration].filter(Boolean).join(" · ");
   });
 }
 function play(key) {
@@ -231,11 +232,13 @@ function play(key) {
     return;
   }
   if (current !== key) {
+    if (current) tracks.get(current).position = audio.ended ? 0 : audio.currentTime;
     current = key;
     player.hidden = false;
     $("#playing").textContent = info.label;
     audio.src = info.url;
-    $(".save").href = info.url;
+    if (info.position) audio.currentTime = info.position;
+    $("#player .save").href = info.url;
   }
   audio.play().catch((err) => {
     if (err.name !== "AbortError" && key === current)
@@ -243,18 +246,16 @@ function play(key) {
   });
 }
 function init() {
-  for (const s of songs)
-    for (const m of models)
-      for (const v of versions) {
-        const key = trackId(s, m, v);
-        if (!recordings[key] || recordings[key].error) continue;
-        const letter = v.toUpperCase();
-        tracks.set(key, {
-          letter,
-          label: s.title + " · " + m.name + " · " + letter,
-          url: "audio/" + key + ".mp3",
-        });
-      }
+  for (const s of songs) {
+    for (const m of models) {
+      const key = trackId(s, m);
+      tracks.set(key, {
+        duration: recordings[key].duration,
+        label: s.title + " · " + m.name,
+        url: "audio/" + key + ".mp3",
+      });
+    }
+  }
   $("#count").textContent = songs.length;
   $("#models").innerHTML = models
     .map(
@@ -265,12 +266,21 @@ function init() {
   $("#runs").innerHTML = runs.length
     ? runs
         .map(
-          (r) => `<div class="run"><h3>${html(r.id)} · ${html(r.model)} · ${html(r.gpu)}</h3>
+          (r) => `<div class="run"><h3>${html(r.model)} · ${html(r.gpu)}</h3>
      <p>${html(r.settings)}</p><p class="run-data">${html(r.metrics)}</p></div>`,
         )
         .join("")
     : "<p>Данных о прогонах пока нет.</p>";
-  activeView = tracks.size || Object.keys(recordings).length ? "compare" : "songs";
+  $("#summary").innerHTML = models.map((m) => {
+    const rows = songs.map((s) => recordings[trackId(s, m)]);
+    const elapsed = rows.reduce((total, r) => total + r.seconds, 0);
+    const length = rows.reduce((total, r) => total + r.audio_seconds, 0);
+    const format = (n) => n.toLocaleString("ru", { maximumFractionDigits: 1 });
+    return `<div class="${m.id}">${modelName(m)}
+      <strong>${format(60 * elapsed / length)} с</strong> на минуту музыки
+      <span class="sub">${format(length / 60)} мин музыки за ${format(elapsed / 60)} мин генерации</span></div>`;
+  }).join("");
+  activeView = "songs";
   draw();
   syncHash();
   window.addEventListener("hashchange", syncHash);
@@ -302,17 +312,23 @@ function init() {
     e.preventDefault();
     closeSong();
   };
+  $("#duo").onclick = (e) => {
+    const key = e.target.closest("[data-track]")?.dataset.track;
+    if (key) play(key);
+  };
   dialog.onclick = (e) => {
     if (e.target === dialog) closeSong();
   };
   dialog.onclose = () => {
     toast.textContent = "";
     returnTo?.focus({ preventScroll: true });
+    returnTo = null;
   };
   for (const event of ["play", "pause", "ended", "error"])
     audio.addEventListener(event, paintPlayback);
   $("#stop").onclick = () => {
     const last = current;
+    tracks.get(last).position = 0;
     current = null;
     audio.pause();
     audio.removeAttribute("src");
