@@ -8,7 +8,121 @@
 <meta name="google-site-verification" content="AWBKN6rsAjpBGeBYOVfVjCR9o5CU9Uycj5RavLfS61U">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="AI Native Сямыч">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://nikitakashin.github.io/neuro-patrouille/", "name": "Локальные нейросети на MacBook — тесты Нейропатруля", "description": "Какие нейросети запустятся на MacBook M5 Pro с 24 ГБ памяти? Сямыч проверяет код, распознавание речи и генерацию картинок. Замеры скорости, расход памяти и вердикты.", "inLanguage": "ru", "author": {"@type": "Person", "name": "Сямыч", "url": "https://www.youtube.com/@privichka_sozdavat"}}</script>
+<link rel="alternate" type="text/markdown" href="https://nikitakashin.github.io/neuro-patrouille/index.md" title="Версия в Markdown">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://nikitakashin.github.io/neuro-patrouille/",
+  "name": "Локальные нейросети на MacBook — тесты Нейропатруля",
+  "description": "Какие нейросети запустятся на MacBook M5 Pro с 24 ГБ памяти? Сямыч проверяет код, распознавание речи и генерацию картинок. Замеры скорости, расход памяти и вердикты.",
+  "inLanguage": "ru",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nikitakashin.github.io/#author",
+    "name": "Сямыч",
+    "url": "https://nikitakashin.github.io/"
+  },
+  "@id": "https://nikitakashin.github.io/neuro-patrouille/#page",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://nikitakashin.github.io/#site",
+    "name": "Сямыч",
+    "url": "https://nikitakashin.github.io/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Сямыч",
+        "item": "https://nikitakashin.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Нейропатруль",
+        "item": "https://nikitakashin.github.io/neuro-patrouille/"
+      }
+    ]
+  },
+  "mainEntity": {
+    "@id": "https://nikitakashin.github.io/neuro-patrouille/#items"
+  },
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "Локальные нейросети на MacBook — тесты Нейропатруля",
+    "description": "Какие нейросети запустятся на MacBook M5 Pro с 24 ГБ памяти? Сямыч проверяет код, распознавание речи и генерацию картинок. Замеры скорости, расход памяти и вердикты.",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://nikitakashin.github.io/#author",
+      "name": "Сямыч",
+      "url": "https://nikitakashin.github.io/"
+    },
+    "url": "https://nikitakashin.github.io/neuro-patrouille/",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://nikitakashin.github.io/neuro-patrouille/data/subjects.json"
+    }
+  }
+}</script>
+<script type="application/ld+json" id="items-json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://nikitakashin.github.io/neuro-patrouille/#items",
+  "@type": "ItemList",
+  "name": "Нейропатруль — локальные нейросети на MacBook",
+  "numberOfItems": 5,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Thing",
+        "name": "Flint",
+        "description": "Код (merge_intervals), агент в OpenCode, монтаж шортса через фабрику. В процессе"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Thing",
+        "name": "Apple Vision: сегментация человека",
+        "description": "Размытие и замена фона за человеком в шортсах. ОПУЩЕН"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Thing",
+        "name": "Qwen Image 2.1",
+        "description": "Генерация и редактирование картинок. ЗБС"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Thing",
+        "name": "Resemble Enhance",
+        "description": "Чистка голоса с микрофона телефона вместо Adobe Podcast. ОПУЩЕН"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Thing",
+        "name": "Whisper large-v3-turbo",
+        "description": "Расшифровка речи по словам с таймкодами для монтажа и субтитров. ЗБС"
+      }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#070b1c">
 <link rel="canonical" href="https://nikitakashin.github.io/neuro-patrouille/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -167,6 +281,7 @@
     </div>
     <nav class="foot__links" aria-label="Ссылки">
       <a href="/">О Сямыче</a>
+      <a href="index.md">Markdown</a>
       <a href="/syamich-bench/">Рейтинг ИИ-моделей</a>
       <a href="https://t.me/syamich3912" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
       <a href="https://www.youtube.com/@privichka_sozdavat" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>

@@ -14,7 +14,7 @@
 
 1. Сохрани MP3 в `suno/audio/` под именами от `01-ace-a.mp3` до `10-yue-a.mp3`. Суффикс `a` означает первую попытку.
 2. В [results.json](suno/results.json) обнови параметры прогонов `runs` и поля каждой записи в `recordings`. Поле `request` содержит фактический запрос, `seconds` — время генерации, `vram_mib` — пик занятой видеопамяти в МиБ. Для обеих версий песни нужен одинаковый seed.
-3. Запусти `python3 scripts/index-music.py` из корня проекта. Скрипт сверяет слова с исходником и измеряет длительность через ffprobe. Перед публикацией выполни `python3 scripts/index-music.py --check`. Обнови список MP3 в HTML командой `python3 scripts/static-tables.py` и сохрани `suno/index.html` вместе с записями. Для проверки обеих таблиц без JavaScript выполни `python3 scripts/static-tables.py --check`.
+3. Запусти `python3 scripts/index-music.py` из корня проекта. Скрипт сверяет слова с исходником и измеряет длительность через ffprobe. Перед публикацией выполни `python3 scripts/index-music.py --check`. Обнови список MP3 в HTML командой `python3 scripts/static-tables.py` и сохрани `suno/index.html` и `suno/index.md` вместе с записями. Для проверки обеих таблиц без JavaScript выполни `python3 scripts/static-tables.py --check`.
 
 ## Как добавить строку
 
@@ -64,7 +64,7 @@
 
 ```bash
 python3 scripts/static-tables.py
-git add data/subjects.json index.html
+git add data/subjects.json index.html index.md
 git commit -m "Подопытный: название"
 git push
 ```
@@ -85,3 +85,5 @@ python3 -m http.server 8000
 - `assets/style.css`, `assets/app.js`: стили и таблица (сортировка, фильтр по вердикту, поиск)
 - `assets/*.webp`: плашки вердиктов, `assets/og.png`: превью для соцсетей
 - `data/subjects.json`: подопытные
+
+Команда `python3 scripts/static-tables.py` также обновляет Markdown и JSON-LD для обеих страниц. В корневом llms.txt есть ссылки на них.
