@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Аналоги Suno — 10 песен, 2 модели · Нейропатруль</title>
-  <meta name="description" content="Как ACE-Music-V1-Flash и YuE2-3B справляются с русским вокалом? Десять оригинальных песен, промпты и таблица для сравнения записей.">
+  <title>Аналоги Suno для песен на русском — ACE Music Flash и YuE2</title>
+  <meta name="description" content="Послушайте 10 песен на русском в исполнении ACE-Music-V1-Flash и YuE2-3B. Сравните вокал и ударения, скачайте 20 MP3, изучите промпты и время генерации.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="AI Native Сямыч">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://nikitakashin.github.io/neuro-patrouille/suno/", "name": "Аналоги Suno для песен на русском — ACE Music Flash и YuE2", "description": "Послушайте 10 песен на русском в исполнении ACE-Music-V1-Flash и YuE2-3B. Сравните вокал и ударения, скачайте 20 MP3, изучите промпты и время генерации.", "inLanguage": "ru", "author": {"@type": "Person", "name": "Сямыч", "url": "https://www.youtube.com/@privichka_sozdavat"}}</script>
   <meta name="theme-color" content="#070b1c">
   <link rel="canonical" href="https://nikitakashin.github.io/neuro-patrouille/suno/">
   <meta property="og:type" content="website">
@@ -52,7 +55,7 @@
     <div class="intro-copy">
       <div class="kicker"><svg aria-hidden="true"><use href="#compare"/></svg>Музыкальный тест</div>
       <h1 id="heading">Аналоги <em>Suno</em></h1>
-      <p>Десять песен на русском, от частушек до клубного EDM. У каждой песни две записи. Слова одинаковые, а промпт мы написали отдельно для каждой модели.</p>
+      <p>ACE-Music-V1-Flash и YuE2-3B спели по десять песен на русском, от частушек до клубного EDM. Слова одинаковые, а промпт мы написали отдельно для каждой модели.</p>
       <div class="models" id="models" aria-label="Страницы моделей на Hugging Face"></div>
     </div>
     <div class="art"><img src="tape.svg" width="560" height="340" alt="" fetchpriority="high"></div>
@@ -66,9 +69,22 @@
       <label class="find"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="filter" placeholder="Название, жанр, голос" aria-label="Найти по названию, жанру или вокалу"></label>
       <a class="get" href="results.json" download="neuro-patrouille-results.json"><svg aria-hidden="true"><use href="#download"/></svg>Промпты JSON</a>
     </div>
-    <p class="status" id="progress" role="status">Загружаем список песен…</p>
+    <p class="status" id="progress" role="status">Записи в MP3</p>
     <div id="summary" hidden></div>
-    <div id="grid"></div>
+    <div id="grid">
+<ol>
+<li><strong>Мама, я всё помню</strong> · Поп-баллада<br><a href="audio/01-ace-a.mp3">ACE-Music-V1-Flash (3:38)</a> · <a href="audio/01-yue-a.mp3">YuE2-3B (3:20)</a></li>
+<li><strong>Лёха, тебе уже тридцать</strong> · Хип-хоп<br><a href="audio/02-ace-a.mp3">ACE-Music-V1-Flash (1:50)</a> · <a href="audio/02-yue-a.mp3">YuE2-3B (2:55)</a></li>
+<li><strong>Теперь у нас одна фамилия</strong> · Свадебный поп<br><a href="audio/03-ace-a.mp3">ACE-Music-V1-Flash (2:47)</a> · <a href="audio/03-yue-a.mp3">YuE2-3B (2:31)</a></li>
+<li><strong>Капитан Матвей</strong> · Детская песня<br><a href="audio/04-ace-a.mp3">ACE-Music-V1-Flash (2:06)</a> · <a href="audio/04-yue-a.mp3">YuE2-3B (2:42)</a></li>
+<li><strong>Пятёрочка на Ленина</strong> · Диско 80-х<br><a href="audio/05-ace-a.mp3">ACE-Music-V1-Flash (2:32)</a> · <a href="audio/05-yue-a.mp3">YuE2-3B (3:02)</a></li>
+<li><strong>Батя, за тебя</strong> · Русский шансон<br><a href="audio/06-ace-a.mp3">ACE-Music-V1-Flash (3:25)</a> · <a href="audio/06-yue-a.mp3">YuE2-3B (3:39)</a></li>
+<li><strong>Бабушка Нина — огонь!</strong> · Частушки<br><a href="audio/07-ace-a.mp3">ACE-Music-V1-Flash (2:05)</a> · <a href="audio/07-yue-a.mp3">YuE2-3B (2:21)</a></li>
+<li><strong>Последний звонок 11-Б</strong> · Поп-панк<br><a href="audio/08-ace-a.mp3">ACE-Music-V1-Flash (2:10)</a> · <a href="audio/08-yue-a.mp3">YuE2-3B (1:57)</a></li>
+<li><strong>Добро пожаловать, София</strong> · Колыбельная<br><a href="audio/09-ace-a.mp3">ACE-Music-V1-Flash (3:08)</a> · <a href="audio/09-yue-a.mp3">YuE2-3B (2:03)</a></li>
+<li><strong>Сегодня твоя ночь, Карина</strong> · Клубный EDM<br><a href="audio/10-ace-a.mp3">ACE-Music-V1-Flash (3:12)</a> · <a href="audio/10-yue-a.mp3">YuE2-3B (3:18)</a></li>
+</ol>
+</div>
     <noscript>Для интерактивной таблицы нужен JavaScript. <a href="songs.json">Открыть тексты и промпты в JSON</a></noscript>
   </section>
   <section class="wrap method" id="method">
@@ -85,7 +101,7 @@
     </details>
   </section>
 </main>
-<footer class="wrap bottom"><a href="../">← На главную Нейропатруля</a><a href="https://github.com/nikitakashin/neuro-patrouille/tree/main/suno">Файлы на GitHub <svg aria-hidden="true"><use href="#open"/></svg></a></footer>
+<footer class="wrap bottom"><a href="../">← На главную Нейропатруля</a><a href="/syamich-bench/">Рейтинг ИИ-моделей</a><a href="https://github.com/nikitakashin/neuro-patrouille/tree/main/suno">Файлы на GitHub <svg aria-hidden="true"><use href="#open"/></svg></a></footer>
 <dialog id="song" aria-labelledby="song-title">
   <div class="dialog-head"><div id="song-label"></div><div id="duo"></div><button id="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
   <div class="detail" id="detail"></div>

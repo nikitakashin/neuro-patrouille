@@ -206,5 +206,5 @@
       if (j.updated) $('#updated').textContent = 'Обновлено ' + fmtDate(j.updated) + (j.machine ? ' · ' + j.machine : '');
       buildStats(); buildChips(); render();
     })
-    .catch(() => { $('#err').hidden = false; $('#grid').hidden = true; });
+    .catch(() => { $('#err').hidden = false; });
 })();
