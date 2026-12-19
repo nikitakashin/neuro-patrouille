@@ -10,6 +10,8 @@
 
 В [таблице песен](https://nikitakashin.github.io/neuro-patrouille/suno/#songs) можно послушать и скачать 20 MP3. У каждого из десяти исходных [заданий](suno/songs.json) есть по одной записи ACE-Music-V1-Flash и YuE2-3B. Для каждой пары сохранены слова и seed. Подсказки адаптированы к каждой модели. Нажатие на название открывает текст, английские промпты и параметры. Работают прямые ссылки на [песню](https://nikitakashin.github.io/neuro-patrouille/suno/#song-04) и [сравнение](https://nikitakashin.github.io/neuro-patrouille/suno/#compare).
 
+На вкладке [Mac и RTX](https://nikitakashin.github.io/neuro-patrouille/suno/#mac) показаны три локальные сессии ACE и четыре серии на RTX. Исходные замеры лежат в [measurements.json](suno/measurements.json). После изменений запусти `python3 scripts/static-tables.py` для обновления HTML и Markdown. Поиск и прослушивание используют прежние 20 MP3 с RTX 3090.
+
 ### Обновление записей
 
 1. Сохрани MP3 в `suno/audio/` под именами от `01-ace-a.mp3` до `10-yue-a.mp3`. Суффикс `a` означает первую попытку.

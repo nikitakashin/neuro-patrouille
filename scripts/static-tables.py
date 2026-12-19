@@ -114,6 +114,84 @@ def publish_subjects():
     publish("", "Нейропатруль — локальные нейросети на MacBook", items, lines)
 
 
+def dec(x, digits=2):
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def clock_time(seconds):
+    mins, secs = divmod(round(seconds), 60)
+    return f"{mins}:{secs:02d}"
+
+
+def music_measurements():
+    data = read("suno/measurements.json")
+    mac = data["mac"]
+    mem = mac["memory"]
+    tracks = mac["sessions"]
+    gpu = data["rtx"]
+    mini = data["minimax"]
+    if len(tracks) != 3 or len(gpu) != 4 or any(t["tracks"] != 10 for t in gpu):
+        raise ValueError("Ожидаются три трека на Mac и четыре серии по десять песен на RTX")
+    local = f'{escape(mac["device"])} · {escape(mac["chip"])}'
+    subtitle = f'{mac["unified_gib"]} ГиБ · ACE {escape(mac["version"])} · {escape(mac["backend"])} · {mac["bits"]} бита'
+    note = (f'При генерации минутного трека ACE занимала в среднем {dec(mem["mean_gib"])} ГиБ '
+            f'общей памяти, на пике — {dec(mem["peak_gib"])} ГиБ. Для двух других треков память не измеряли.')
+    out = [f'<h2 id="mac-title">{local}</h2>', f'<p class="hardware">{subtitle}</p>',
+           '<div class="sessions">']
+    md = [f'### {local}', '', subtitle, '', '| Задание | Музыка | Генерация | Первый звук |',
+          '|---|---:|---:|---:|']
+    for row in tracks:
+        title = escape(row["title"])
+        audio, elapsed, first = (dec(row[k]) for k in ("audio_s", "generation_s", "first_sound_s"))
+        ratio = dec(row["audio_s"] / row["generation_s"])
+        out.append(f'''<article class="session">
+  <h3>{title}</h3>
+  <p><strong>{elapsed} с</strong> на {audio} с музыки</p>
+  <div class="timing"><span>Первый звук через {first} с</span><b>{ratio}×</b></div>
+</article>''')
+        md.append(f'| {title} | {audio} с | {elapsed} с | {first} с |')
+    scope = ('Три трека созданы в ACE-Music-V1-Flash. Время генерации отсчитывали после загрузки модели. Множитель показывает, сколько секунд '
+             'музыки получается за секунду работы. На Mac были другие задания и другая версия ACE, '
+             'поэтому сравнивать эти результаты с RTX напрямую нельзя.')
+    out += ['</div>', f'<p class="memory-note">{note}</p>', f'<p>{scope}</p>']
+    md += ['', note, '', scope, '']
+    gpu_title = 'RTX 3090 и 4090'
+    description = ('По десять песен на каждую пару модели и видеокарты. Чем короче полоса, '
+                   'тем быстрее модель генерирует минуту музыки.')
+    out += [f'<h2>{gpu_title}</h2>', f'<p>{description}</p>', '<div class="cards-rtx">']
+    md += ['### ' + gpu_title, '', description, '',
+           '| Видеокарта | Модель | На минуту | Музыка | Генерация | Пик ОЗУ | Пик VRAM |',
+           '|---|---|---:|---:|---:|---:|---:|']
+    longest = max(60 * r["generation_s"] / r["audio_s"] for r in gpu)
+    for device in sorted({r["gpu"] for r in gpu}):
+        out.append(f'<article class="device"><h3>{escape(device)}</h3>')
+        for r in (v for v in gpu if v["gpu"] == device):
+            tone = 'ace' if r["model"].startswith("ACE") else 'yue'
+            label = 'ACE' if tone == 'ace' else 'YuE2'
+            speed = 60 * r["generation_s"] / r["audio_s"]
+            ram = dec(r["ram_mib"] / 1024)
+            vram = dec(r["vram_mib"] / 1024)
+            audio = clock_time(r["audio_s"])
+            elapsed = clock_time(r["generation_s"])
+            out.append(f'''<div class="speed-row {tone}">
+  <div class="meter"><b>{label}</b><span aria-hidden="true"><i style="width:{100 * speed / longest:.2f}%"></i></span><strong>{dec(speed, 1)} с</strong></div>
+  <p>{audio} музыки за {elapsed} генерации</p>
+  <p>ОЗУ {ram} ГиБ · VRAM {vram} ГиБ</p>
+</div>''')
+            md.append(f'| {device} | {label} | {dec(speed, 1)} с | {audio} | {elapsed} | {ram} ГиБ | {vram} ГиБ |')
+        out.append('</article>')
+    peaks = ('Длительность треков и время генерации указаны в минутах и секундах. '
+             'ОЗУ и VRAM — пиковые значения для всей виртуальной машины и видеокарты при генерации.')
+    aside = (f'На RTX 3090 с переносом части вычислений на CPU модель выдала около '
+             f'{mini["audio_approx_s"]} с аудио за {dec(mini["generation_s"])} с. '
+             'Звучание меня не устроило, поэтому серию из десяти песен я не запускал.')
+    out += ['</div>', f'<p>{peaks}</p>', '<h3>Почему в сравнении нет MiniMax Music 3?</h3>',
+            f'<p>{aside}</p>', '<a class="lab-data" href="measurements.json" download>Скачать замеры в JSON ↓</a>']
+    update("suno/index.html", "<!-- measurements -->", "<!-- /measurements -->", "\n".join(out))
+    return md + ['', peaks, '', '### Почему в сравнении нет MiniMax Music 3?', '', aside, '',
+                 f'[Скачать замеры в JSON]({BASE}suno/measurements.json)']
+
+
 def publish_music():
     url = BASE + "suno/"
     data = read("suno/results.json")
@@ -123,6 +201,7 @@ def publish_music():
              f"[Нейропатруль]({BASE}index.md)", "", "## Оборудование и замеры", ""]
     for run in data["runs"]:
         lines.append(f'- **{run["model"]}** — {run["gpu"]}. {run["metrics"]}. {run["settings"]}')
+    lines.extend(["", f"[Замеры на Mac и RTX]({url}#mac)", "", *music_measurements()])
     items = []
     for song in read("suno/songs.json"):
         lines.extend(["", f'## {song["id"]}. {song["title"]}', "",

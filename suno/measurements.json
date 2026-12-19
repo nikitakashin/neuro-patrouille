@@ -1,0 +1,81 @@
+{
+  "mac": {
+    "device": "MacBook Pro",
+    "chip": "M5 Pro",
+    "unified_gib": 24,
+    "model": "ACE-Music-V1-Flash",
+    "version": "0.1.0",
+    "backend": "MLX",
+    "bits": 4,
+    "sessions": [
+      {
+        "title": "Синтвейв · 20 с",
+        "audio_s": 20.0,
+        "first_sound_s": 16.6738,
+        "generation_s": 18.4147
+      },
+      {
+        "title": "Синтвейв · 60 с",
+        "audio_s": 59.92,
+        "first_sound_s": 16.2584,
+        "generation_s": 26.8983
+      },
+      {
+        "title": "На берегу большого Енисея",
+        "audio_s": 189.84,
+        "first_sound_s": 50.9256,
+        "generation_s": 151.6432
+      }
+    ],
+    "memory": {
+      "session": 2,
+      "mean_gib": 5.23,
+      "peak_gib": 7.81
+    }
+  },
+  "rtx": [
+    {
+      "gpu": "RTX 3090",
+      "model": "ACE-Music-V1-Flash",
+      "tracks": 10,
+      "audio_s": 1613.04,
+      "generation_s": 587.259,
+      "vram_mib": 15305,
+      "ram_mib": 7274
+    },
+    {
+      "gpu": "RTX 4090",
+      "model": "ACE-Music-V1-Flash",
+      "tracks": 10,
+      "audio_s": 1568.48,
+      "generation_s": 501.197,
+      "vram_mib": 15669,
+      "ram_mib": 9443
+    },
+    {
+      "gpu": "RTX 3090",
+      "model": "YuE2-3B",
+      "tracks": 10,
+      "audio_s": 1668.94667,
+      "generation_s": 738.781,
+      "vram_mib": 10018,
+      "ram_mib": 15558
+    },
+    {
+      "gpu": "RTX 4090",
+      "model": "YuE2-3B",
+      "tracks": 10,
+      "audio_s": 1592.86667,
+      "generation_s": 581.323,
+      "vram_mib": 10168,
+      "ram_mib": 15980
+    }
+  ],
+  "minimax": {
+    "model": "MiniMax Music 3",
+    "gpu": "RTX 3090",
+    "offload": "CPU",
+    "audio_approx_s": 10,
+    "generation_s": 54.84
+  }
+}

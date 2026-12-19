@@ -340,8 +340,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="music.css?v=2">
-  <script type="module" src="music.js?v=2"></script>
+  <link rel="stylesheet" href="music.css?v=3">
+  <script type="module" src="music.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">Перейти к таблице</a>
@@ -384,6 +384,7 @@
       <div class="views" role="group" aria-label="Режим таблицы">
         <button data-view="songs" aria-pressed="true"><svg aria-hidden="true"><use href="#note"/></svg>Песни<span id="count"></span></button>
         <button data-view="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#compare"/></svg>Сравнение</button>
+        <button data-view="mac" aria-pressed="false" aria-controls="mac">Mac и RTX</button>
       </div>
       <label class="find"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="filter" placeholder="Название, жанр, голос" aria-label="Найти по названию, жанру или вокалу"></label>
       <a class="get" href="results.json" download="neuro-patrouille-results.json"><svg aria-hidden="true"><use href="#download"/></svg>Промпты JSON</a>
@@ -404,6 +405,63 @@
 <li><strong>Сегодня твоя ночь, Карина</strong> · Клубный EDM<br><a href="audio/10-ace-a.mp3">ACE-Music-V1-Flash (3:12)</a> · <a href="audio/10-yue-a.mp3">YuE2-3B (3:18)</a></li>
 </ol>
 </div>
+    <section class="measurements" id="mac" aria-labelledby="mac-title">
+<!-- measurements -->
+<h2 id="mac-title">MacBook Pro · M5 Pro</h2>
+<p class="hardware">24 ГиБ · ACE 0.1.0 · MLX · 4 бита</p>
+<div class="sessions">
+<article class="session">
+  <h3>Синтвейв · 20 с</h3>
+  <p><strong>18,41 с</strong> на 20,00 с музыки</p>
+  <div class="timing"><span>Первый звук через 16,67 с</span><b>1,09×</b></div>
+</article>
+<article class="session">
+  <h3>Синтвейв · 60 с</h3>
+  <p><strong>26,90 с</strong> на 59,92 с музыки</p>
+  <div class="timing"><span>Первый звук через 16,26 с</span><b>2,23×</b></div>
+</article>
+<article class="session">
+  <h3>На берегу большого Енисея</h3>
+  <p><strong>151,64 с</strong> на 189,84 с музыки</p>
+  <div class="timing"><span>Первый звук через 50,93 с</span><b>1,25×</b></div>
+</article>
+</div>
+<p class="memory-note">При генерации минутного трека ACE занимала в среднем 5,23 ГиБ общей памяти, на пике — 7,81 ГиБ. Для двух других треков память не измеряли.</p>
+<p>Три трека созданы в ACE-Music-V1-Flash. Время генерации отсчитывали после загрузки модели. Множитель показывает, сколько секунд музыки получается за секунду работы. На Mac были другие задания и другая версия ACE, поэтому сравнивать эти результаты с RTX напрямую нельзя.</p>
+<h2>RTX 3090 и 4090</h2>
+<p>По десять песен на каждую пару модели и видеокарты. Чем короче полоса, тем быстрее модель генерирует минуту музыки.</p>
+<div class="cards-rtx">
+<article class="device"><h3>RTX 3090</h3>
+<div class="speed-row ace">
+  <div class="meter"><b>ACE</b><span aria-hidden="true"><i style="width:82.25%"></i></span><strong>21,8 с</strong></div>
+  <p>26:53 музыки за 9:47 генерации</p>
+  <p>ОЗУ 7,10 ГиБ · VRAM 14,95 ГиБ</p>
+</div>
+<div class="speed-row yue">
+  <div class="meter"><b>YuE2</b><span aria-hidden="true"><i style="width:100.00%"></i></span><strong>26,6 с</strong></div>
+  <p>27:49 музыки за 12:19 генерации</p>
+  <p>ОЗУ 15,19 ГиБ · VRAM 9,78 ГиБ</p>
+</div>
+</article>
+<article class="device"><h3>RTX 4090</h3>
+<div class="speed-row ace">
+  <div class="meter"><b>ACE</b><span aria-hidden="true"><i style="width:72.19%"></i></span><strong>19,2 с</strong></div>
+  <p>26:08 музыки за 8:21 генерации</p>
+  <p>ОЗУ 9,22 ГиБ · VRAM 15,30 ГиБ</p>
+</div>
+<div class="speed-row yue">
+  <div class="meter"><b>YuE2</b><span aria-hidden="true"><i style="width:82.45%"></i></span><strong>21,9 с</strong></div>
+  <p>26:33 музыки за 9:41 генерации</p>
+  <p>ОЗУ 15,61 ГиБ · VRAM 9,93 ГиБ</p>
+</div>
+</article>
+</div>
+<p>Длительность треков и время генерации указаны в минутах и секундах. ОЗУ и VRAM — пиковые значения для всей виртуальной машины и видеокарты при генерации.</p>
+<h3>Почему в сравнении нет MiniMax Music 3?</h3>
+<p>На RTX 3090 с переносом части вычислений на CPU модель выдала около 10 с аудио за 54,84 с. Звучание меня не устроило, поэтому серию из десяти песен я не запускал.</p>
+<a class="lab-data" href="measurements.json" download>Скачать замеры в JSON ↓</a>
+<!-- /measurements -->
+    </section>
     <noscript>Для интерактивной таблицы нужен JavaScript. <a href="songs.json">Открыть тексты и промпты в JSON</a></noscript>
   </section>
   <section class="wrap method" id="method">

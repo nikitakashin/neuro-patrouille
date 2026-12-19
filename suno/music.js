@@ -106,19 +106,23 @@ function cell(s, m, compare) {
 }
 function draw() {
   const compare = activeView === "compare";
+  const lab = activeView === "mac";
+  $("#mac").hidden = !lab;
+  $("#summary").hidden = !compare;
+  for (const el of [grid, progress, $(".find"), $(".toolrow .get")]) el.hidden = lab;
+  document
+    .querySelectorAll("[data-view]")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === activeView));
+  if (lab) return;
   const norm = (text) => text.toLowerCase().replaceAll("ё", "е");
   const q = norm(filter.value.trim());
   const rows = songs.filter((s) =>
     norm([s.id, s.title, s.voice, s.genre, s.bpm, s.story].join(" ")).includes(q),
   );
-  $("#summary").hidden = !compare;
   const hint = compare
     ? "Под каждой записью указаны время генерации и пик видеопамяти."
     : "Нажмите на название песни, чтобы открыть текст и оба промпта.";
   progress.innerHTML = `<span class="status-num ready">${tracks.size} MP3</span> <span>${q ? "Найдено песен — " + rows.length + ". " : ""}${hint}</span>`;
-  document
-    .querySelectorAll("[data-view]")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === activeView));
   if (!rows.length) {
     grid.innerHTML =
       '<div class="empty">Песен по этому запросу нет. <button id="reset">Сбросить поиск</button></div>';
@@ -200,10 +204,10 @@ function syncHash() {
     dialog.close();
     if (location.hash === "#" + activeView) return;
   }
-  if (["#compare", "#songs"].includes(location.hash)) {
+  if (["#compare", "#songs", "#mac"].includes(location.hash)) {
     activeView = location.hash.slice(1);
     draw();
-    if (!returnTo) $("#catalog").scrollIntoView();
+    if (!returnTo) $("#catalog").scrollIntoView({ behavior: "instant" });
   }
 }
 function closeSong() {
