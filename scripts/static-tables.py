@@ -42,6 +42,10 @@ def subject_row(s):
     verdict = s["verdict"]
     cells.append(f'<td>{LABELS[verdict]}</td>')
     comment = escape(s.get("comment") or "")
+    if s.get("music"):
+        if s["music"] == "songs":
+            comment += ' <a href="suno/#compare">Послушать</a>'
+        comment += ' <a href="suno/#mac">Замеры</a>'
     if s.get("episode"):
         if not s["episode"].startswith("https://www.youtube.com/"):
             raise ValueError(s["episode"])
@@ -109,9 +113,13 @@ def publish_subjects():
             if s.get(field) and s[field] != "—":
                 lines.append(f'- {title} — {s[field]}')
         lines.extend(["", s.get("comment") or ""])
+        if s.get("music"):
+            lines.extend(["", f"[Замеры]({BASE}suno/#mac)"])
+            if s["music"] == "songs":
+                lines.append(f"[Послушать]({BASE}suno/#compare)")
         if s.get("episode"):
             lines.extend(["", f'[Смотреть выпуск]({s["episode"]})'])
-    publish("", "Нейропатруль — локальные нейросети на MacBook", items, lines)
+    publish("", "Нейропатруль — локальные нейросети на MacBook и RTX", items, lines)
 
 
 def dec(x, digits=2):

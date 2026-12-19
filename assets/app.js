@@ -101,7 +101,18 @@
     tg.className = 'lnk lnk--tg'; tg.href = TG; tg.target = '_blank'; tg.rel = 'noopener';
     tg.append(icon('i-tg'), document.createTextNode('Обсудить'));
     tg.setAttribute('aria-label', 'Обсудить ' + s.name + ' в Telegram');
-    links.append(ep, tg);
+    if (s.music) {
+      const addMusicLink = (view, label) => {
+        const a = el('a', 'lnk', label);
+        a.href = 'suno/#' + view;
+        a.setAttribute('aria-label', label + ' · ' + s.name);
+        links.append(a);
+      };
+      if (s.music === 'songs') addMusicLink('compare', 'Послушать');
+      addMusicLink('mac', 'Замеры');
+    }
+    if (s.episode || !s.music) links.append(ep);
+    links.append(tg);
 
     const vTd = el('td'); vTd.appendChild(verdictNode(s));
     const cTd = cell('Комментарий', el('span', '', s.comment || ''), links);
@@ -130,7 +141,7 @@
   /* ---------- render ---------- */
   const visible = () => data
     .filter(s => (filter === 'all' || s.verdict === filter) &&
-      (!query || (s.name + ' ' + (s.vendor || '') + ' ' + (s.test || '')).toLowerCase().includes(query)))
+      (!query || (s.name + ' ' + (s.vendor || '') + ' ' + (s.test || '') + ' ' + (s.version || '') + (s.music ? ' suno музыка' : '')).toLowerCase().includes(query)))
     .sort(cmp);
 
   const render = () => {
@@ -199,7 +210,7 @@
   onScroll();
 
   /* ---------- load ---------- */
-  fetch('data/subjects.json', { cache: 'no-cache' })
+  fetch('data/subjects.json?v=20261220', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(j => {
       data = (j.subjects || []).filter(s => s && s.name);
