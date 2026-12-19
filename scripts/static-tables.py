@@ -40,7 +40,12 @@ def subject_row(s):
     for label, key in fields:
         cells.append(f'<td data-l="{label}">{escape(s.get(key) or "—")}</td>')
     verdict = s["verdict"]
-    cells.append(f'<td>{LABELS[verdict]}</td>')
+    if verdict in ("zbs", "fail"):
+        badge, height = ("passed", 414) if verdict == "zbs" else ("failed", 427)
+        cells.append(f'<td><div class="vcell"><img class="badge" src="assets/{badge}-face.webp" '
+                     f'width="900" height="{height}" alt="{LABELS[verdict]}"></div></td>')
+    else:
+        cells.append(f'<td>{LABELS[verdict]}</td>')
     comment = escape(s.get("comment") or "")
     if s.get("music"):
         if s["music"] == "songs":
@@ -192,7 +197,7 @@ def music_measurements():
              'ОЗУ и VRAM — пиковые значения для всей виртуальной машины и видеокарты при генерации.')
     aside = (f'На RTX 3090 с переносом части вычислений на CPU модель выдала около '
              f'{mini["audio_approx_s"]} с аудио за {dec(mini["generation_s"])} с. '
-             'Звучание меня не устроило, поэтому серию из десяти песен я не запускал.')
+             'Послушал. Получился кал. Даже этот трек до конца генерить не стал, какие уж тут десять песен.')
     out += ['</div>', f'<p>{peaks}</p>', '<h3>Почему в сравнении нет MiniMax Music 3?</h3>',
             f'<p>{aside}</p>', '<a class="lab-data" href="measurements.json" download>Скачать замеры в JSON ↓</a>']
     update("suno/index.html", "<!-- measurements -->", "<!-- /measurements -->", "\n".join(out))

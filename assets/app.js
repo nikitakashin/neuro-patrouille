@@ -6,8 +6,8 @@
   const YT = 'https://www.youtube.com/@privichka_sozdavat';
   const SHOW = 'https://www.youtube.com/playlist?list=PLa-4t4jKv26Y';  // плейлист «Нейропатруль — шоу»
   const V = {
-    zbs:  { label: 'ЗБС',        rank: 0, img: 'assets/passed.webp', alt: 'Нейропатруль пройден: ЗБС' },
-    fail: { label: 'ОПУЩЕН',     rank: 1, img: 'assets/failed.webp', alt: 'Нейропатруль не пройден: ОПУЩЕН' },
+    zbs:  { label: 'ЗБС',        rank: 0, img: document.querySelector('.plaque--ok img'), alt: 'Нейропатруль пройден: ЗБС' },
+    fail: { label: 'ОПУЩЕН',     rank: 1, img: document.querySelector('.plaque--bad img'), alt: 'Нейропатруль не пройден: ОПУЩЕН' },
     wip:  { label: 'В процессе', rank: 2 }
   };
   const FILTERS = [['all', 'Все'], ['zbs', 'ЗБС'], ['fail', 'ОПУЩЕН'], ['wip', 'В процессе']];
@@ -67,9 +67,9 @@
     const v = V[s.verdict] || V.wip;
     const box = el('div', 'vcell');
     if (v.img) {
-      const img = new Image();
-      img.src = v.img; img.alt = v.alt; img.className = 'badge stamp';
-      img.width = 360; img.height = 165; img.loading = 'lazy'; img.decoding = 'async';
+      const img = v.img.cloneNode(false);
+      img.alt = v.alt; img.className = 'badge stamp';
+      img.loading = 'lazy'; img.decoding = 'async';
       box.appendChild(img);
     } else {
       const p = el('span', 'pill-wip stamp');
@@ -210,7 +210,7 @@
   onScroll();
 
   /* ---------- load ---------- */
-  fetch('data/subjects.json?v=20261220', { cache: 'no-cache' })
+  fetch('data/subjects.json?v=20261220-2', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(j => {
       data = (j.subjects || []).filter(s => s && s.name);
